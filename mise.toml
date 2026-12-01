@@ -2,7 +2,9 @@
 GOFLAGS = '-mod=mod'
 
 [tools]
-mago = "1.61" # Must be kept in sync with @.github/workflows/lint.yml
+"github:box-project/box" = { version = "4.7", bin = "box", lazy_bins = "box", lazy = true }
+golangci-lint = { version = "2.15", lazy = true }
+mago = { version = "1.61", lazy = true }
 
 [tasks.phar]
 depends = ['vendor:no-dev']
