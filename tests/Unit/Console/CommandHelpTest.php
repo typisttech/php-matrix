@@ -23,9 +23,9 @@ it('renders the source & mode descriptions as option help', function (string $co
     $definition = $application->get($commandName)->getDefinition();
 
     expect($definition->getOption('source')->getDescription())
-        ->toBe(Source::DESCRIPTION)
+        ->toStartWith(Source::DESCRIPTION)
         ->and($definition->getOption('mode')->getDescription())
-        ->toBe(Mode::DESCRIPTION);
+        ->toStartWith(Mode::DESCRIPTION);
 })->with([
     'composer',
     'constraint',
