@@ -70,6 +70,11 @@
       "pestphp/pest-plugin": true,
       "phpstan/extension-installer": true
     },
+    "policy": {
+      "cooldown": {
+        "period": "3 days"
+      }
+    },
     "sort-packages": true
   },
   "scripts": {
