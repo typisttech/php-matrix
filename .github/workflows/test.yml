@@ -37,7 +37,7 @@ jobs:
           php-version: ${{ env.PHP_VERSION }}
           coverage: xdebug
 
-      - uses: typisttech/.github/.github/actions/composer-install@b68fc1eb6e2c112dea64e79f8405532ec8eeba7b # v10.0.0
+      - uses: typisttech/.github/.github/actions/composer-install@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
         with:
           prefer: locked
 
@@ -78,7 +78,7 @@ jobs:
   mise-ls:
     permissions:
       contents: read
-    uses: typisttech/.github/.github/workflows/mise-ls.yml@b68fc1eb6e2c112dea64e79f8405532ec8eeba7b # v10.0.0
+    uses: typisttech/.github/.github/workflows/mise-ls.yml@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
 
   phar:
     needs:
@@ -106,7 +106,7 @@ jobs:
           coverage: none
           tools: "box:${{ fromJSON(needs.mise-ls.outputs.versions)['github:box-project/box'] }}"
 
-      - uses: typisttech/.github/.github/actions/composer-install@b68fc1eb6e2c112dea64e79f8405532ec8eeba7b # v10.0.0
+      - uses: typisttech/.github/.github/actions/composer-install@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
         with:
           prefer: locked
           composer-options: --no-dev --prefer-dist --optimize-autoloader
