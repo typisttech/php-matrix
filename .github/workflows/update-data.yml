@@ -23,15 +23,14 @@ jobs:
     cache-mode: none
     runs-on: ubuntu-26.04
     steps:
-      - parallel:
-        - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-          with:
-            persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-        - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
-          with:
-            php-version: '8.5'
-            coverage: none
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          coverage: none
 
       - uses: typisttech/.github/.github/actions/composer-install@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
         with:
