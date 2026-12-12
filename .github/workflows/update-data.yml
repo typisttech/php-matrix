@@ -32,7 +32,7 @@ jobs:
           php-version: '8.5'
           coverage: none
 
-      - uses: typisttech/.github/.github/actions/composer-install@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
+      - uses: typisttech/.github/.github/actions/composer-install@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
         with:
           prefer: locked
 
@@ -40,7 +40,7 @@ jobs:
         - run: ./bin/generate-data
         - run: ./bin/generate-test-data
 
-      - uses: typisttech/.github/.github/actions/create-auto-merged-pull-request@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
+      - uses: typisttech/.github/.github/actions/create-auto-merged-pull-request@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
         with:
           client-id: ${{ vars.TASTENDRUCK_CLIENT_ID }}
           private-key: ${{ secrets.TASTENDRUCK_PRIVATE_KEY }}
