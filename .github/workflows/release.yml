@@ -111,7 +111,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - parallel:
-        - uses: cloudsmith-io/cloudsmith-cli-action@b8b25737af58a0fbd0123926518dd334d23c4d5c # v3.5.0
+        - uses: cloudsmith-io/cloudsmith-cli-action@588ab68e633b5d891e63f9135ec265c053f2fedf # v3.5.1
           with:
             api-key: ${{ secrets.CLOUDSMITH_API_KEY_TASTENDRUCK }}
 
