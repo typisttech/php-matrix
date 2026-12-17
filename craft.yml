@@ -6,4 +6,5 @@ extensions:
 sapi:
   - micro
 download-options:
-  prefer-pre-built: true
+  parallel: 4
+  source-only: true
