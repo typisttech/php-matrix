@@ -179,13 +179,19 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }} # Not a typo.
 
-      - run: mkdir -p out
-      - run: spc micro:combine phar/php-matrix --output out/php-matrix
+      - run: mkdir -p tmp
+      - run: spc micro:combine phar/php-matrix --output tmp/php-matrix
+
+      - run: mkdir -p out/completions
+      - run: tmp/php-matrix completion bash > out/completions/php-matrix.bash
+      - run: tmp/php-matrix completion zsh > out/completions/php-matrix.zsh
+      - run: tmp/php-matrix completion fish > out/completions/php-matrix.fish
+      - run: mv tmp/php-matrix out/php-matrix
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: php-matrix_${{ matrix.variant }}
-          path: out/php-matrix
+          path: out
           if-no-files-found: error
 
   e2e:
@@ -208,7 +214,16 @@ jobs:
         - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
           with:
             name: php-matrix_${{ matrix.variant }}
-            path: ${{ runner.temp }}/php-matrix/bin
+            path: ${{ runner.temp }}/php-matrix/out
+
+      - run: mkdir -p "${BIN_DIR}"
+        env:
+          BIN_DIR: ${{ runner.temp }}/php-matrix/bin
+
+      - run: mv "${OUT_DIR}/php-matrix" "${BIN_DIR}/php-matrix"
+        env:
+          OUT_DIR: ${{ runner.temp }}/php-matrix/out
+          BIN_DIR: ${{ runner.temp }}/php-matrix/bin
 
       - parallel:
         - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
