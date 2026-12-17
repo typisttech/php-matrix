@@ -56,6 +56,15 @@ archives:
       {{- else if eq .Arch "386" }}i386
       {{- else }}{{ .Arch }}{{ end }}
       {{- if .Arm }}v{{ .Arm }}{{ end }}
+    files:
+      - README.md
+      - LICENSE
+      - src: "out/{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}/completions/{{ .ProjectName }}.bash"
+        dst: "completions/php-matrix.bash"
+      - src: "out/{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}/completions/{{ .ProjectName }}.zsh"
+        dst: "completions/php-matrix.zsh"
+      - src: "out/{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}/completions/{{ .ProjectName }}.fish"
+        dst: "completions/php-matrix.fish"
 
 homebrew_casks:
   - name: "{{ .ProjectName }}"
