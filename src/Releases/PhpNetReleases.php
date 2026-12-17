@@ -34,6 +34,7 @@ class PhpNetReleases implements ReleasesInterface
                     'json' => true,
                     'max' => 1000,
                     'version' => $major,
+                    'cb' => time(), // Cache busting.
                 ],
             ]);
         }
