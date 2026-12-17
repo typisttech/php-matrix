@@ -19,7 +19,7 @@ builds:
     hooks:
       # Overwrite the binary with the prebuilt one, which is what we actually want to release.
       post:
-        - cmd: cp -a "out/{{ .Name }}_{{ .Os }}_{{ .Arch }}/" "{{ dir .Path }}"
+        - cmd: cp -r "out/{{ .Name }}_{{ .Os }}_{{ .Arch }}/" "{{ dir .Path }}"
 
 nfpms:
   - vendor: Typist Tech Limited
