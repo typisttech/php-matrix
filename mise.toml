@@ -4,7 +4,7 @@ GOFLAGS = '-mod=mod'
 [tools]
 "github:box-project/box" = { version = "4.7", bin = "box", lazy_bins = "box", lazy = true }
 golangci-lint = { version = "2.16", lazy = true }
-mago = { version = "1.61", lazy = true }
+mago = { version = "1.66", lazy = true }
 
 [tasks.phar]
 depends = ['vendor:no-dev']
