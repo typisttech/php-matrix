@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 set -euxo pipefail
 
+BASE_URL="https://www.php.net/releases/index.php"
+timestamp=$(date +%s)
+
 rm -rf tests/data/versions
 mkdir -p tests/data/versions
-curl 'https://www.php.net/releases/index.php?json&max=1000&version=5' | jq . > tests/data/versions/v5.json
-curl 'https://www.php.net/releases/index.php?json&max=1000&version=7' | jq . > tests/data/versions/v7.json
-curl 'https://www.php.net/releases/index.php?json&max=1000&version=8' | jq . > tests/data/versions/v8.json
+
+for version in 5 7 8; do
+    curl -fsS "${BASE_URL}?json&max=1000&cb=${timestamp}&version=${version}" \
+        | jq . > "tests/data/versions/v${version}.json"
+done
