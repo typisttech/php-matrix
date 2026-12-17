@@ -19,7 +19,7 @@ builds:
     hooks:
       # Overwrite the binary with the prebuilt one, which is what we actually want to release.
       post:
-        - cmd: mv "out/{{ .Name }}_{{ .Os }}_{{ .Arch }}/{{ .Name }}" "{{ .Path }}"
+        - cmd: cp -a "out/{{ .Name }}_{{ .Os }}_{{ .Arch }}/" "{{ dir .Path }}"
 
 nfpms:
   - vendor: Typist Tech Limited
@@ -29,6 +29,23 @@ nfpms:
       - apk
       - deb
     mtime: "{{ .CommitDate }}"
+    contents:
+      - src: ./out/{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}/completions/{{ .ProjectName }}.bash
+        dst: /usr/share/bash-completion/completions/{{ .ProjectName }}
+        file_info:
+          mode: 0644
+      - src: ./out/{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}/completions/{{ .ProjectName }}.fish
+        dst: /usr/share/fish/vendor_completions.d/{{ .ProjectName }}.fish
+        file_info:
+          mode: 0644
+      - src: ./out/{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}/completions/{{ .ProjectName }}.zsh
+        dst: /usr/share/zsh/vendor-completions/_{{ .ProjectName }}
+        file_info:
+          mode: 0644
+      - src: ./LICENSE
+        dst: /usr/share/doc/nfpm/copyright
+        file_info:
+          mode: 0644
 
 archives:
   - formats: [tar.gz]
@@ -41,15 +58,19 @@ archives:
       {{- if .Arm }}v{{ .Arm }}{{ end }}
 
 homebrew_casks:
-  - name: php-matrix
-    homepage: https://github.com/typisttech/php-matrix
+  - name: "{{ .ProjectName }}"
+    homepage: "https://github.com/typisttech/{{ .ProjectName }}"
     description: |-
       List PHP versions that satisfy the required PHP constraint in composer.json
+    completions:
+      bash: "completions/{{ .ProjectName }}.bash"
+      zsh: "completions/{{ .ProjectName }}.zsh"
+      fish: "completions/{{ .ProjectName }}.fish"
     hooks:
       post:
         install_steps: |
           on_macos do
-            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/php-matrix"]
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/{{ .ProjectName }}"]
           end
     repository:
       owner: typisttech
