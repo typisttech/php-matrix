@@ -1,6 +1,143 @@
 {
-  "8.6.0": {
+  "8.6.1": {
     "announcement": true,
+    "tags": [
+      "security"
+    ],
+    "date": "17 Dec 2026",
+    "source": [
+      {
+        "filename": "php-8.6.1.tar.gz",
+        "name": "PHP 8.6.1 (tar.gz)",
+        "sha256": "32684d9c10e9a412d7eec42697010f08eeef7fa225f28fef20fda95740c24018",
+        "date": "17 Dec 2026"
+      },
+      {
+        "filename": "php-8.6.1.tar.bz2",
+        "name": "PHP 8.6.1 (tar.bz2)",
+        "sha256": "852d0ef985a1aec95c89c68be9c1a09f7c0d1f87f1305984c0441d3a098b2808",
+        "date": "17 Dec 2026"
+      },
+      {
+        "filename": "php-8.6.1.tar.xz",
+        "name": "PHP 8.6.1 (tar.xz)",
+        "sha256": "0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd",
+        "date": "17 Dec 2026"
+      }
+    ]
+  },
+  "8.5.14": {
+    "announcement": true,
+    "tags": [
+      "security"
+    ],
+    "date": "17 Dec 2026",
+    "source": [
+      {
+        "filename": "php-8.5.14.tar.gz",
+        "name": "PHP 8.5.14 (tar.gz)",
+        "sha256": "d8dc44125cc86137dbd5d8fa15852ecf319705c07d67ee8068656ee385742ca1",
+        "date": "17 Dec 2026"
+      },
+      {
+        "filename": "php-8.5.14.tar.bz2",
+        "name": "PHP 8.5.14 (tar.bz2)",
+        "sha256": "594630390311b5a5414c10976290c1c7ccc89dfd6527ea8ca9287b6643093c55",
+        "date": "17 Dec 2026"
+      },
+      {
+        "filename": "php-8.5.14.tar.xz",
+        "name": "PHP 8.5.14 (tar.xz)",
+        "sha256": "1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e",
+        "date": "17 Dec 2026"
+      }
+    ]
+  },
+  "8.4.29": {
+    "announcement": true,
+    "tags": [
+      "security"
+    ],
+    "date": "17 Dec 2026",
+    "source": [
+      {
+        "filename": "php-8.4.29.tar.gz",
+        "name": "PHP 8.4.29 (tar.gz)",
+        "sha256": "af98d3953944696a41a2264fbea8551170ebbcc933527dc846d93ff17849097a",
+        "date": "17 Dec 2026"
+      },
+      {
+        "filename": "php-8.4.29.tar.bz2",
+        "name": "PHP 8.4.29 (tar.bz2)",
+        "sha256": "789510506f9157b67c848c9f1674d72fcfcb34aede80e18660d33669e4daf9f7",
+        "date": "17 Dec 2026"
+      },
+      {
+        "filename": "php-8.4.29.tar.xz",
+        "name": "PHP 8.4.29 (tar.xz)",
+        "sha256": "f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47",
+        "date": "17 Dec 2026"
+      }
+    ]
+  },
+  "8.3.38": {
+    "announcement": true,
+    "tags": [
+      "security"
+    ],
+    "date": "17 Dec 2026",
+    "source": [
+      {
+        "filename": "php-8.3.38.tar.gz",
+        "name": "PHP 8.3.38 (tar.gz)",
+        "sha256": "ca6f298ed88d636d0e5ae32e48d4676f9046ef1d1b7acdea8384a92a1e789c2e",
+        "date": "17 Dec 2026"
+      },
+      {
+        "filename": "php-8.3.38.tar.bz2",
+        "name": "PHP 8.3.38 (tar.bz2)",
+        "sha256": "c0853c44dcd8e92ac47cba9083bd8543dee757256d35ffd90781f00bf42835c7",
+        "date": "17 Dec 2026"
+      },
+      {
+        "filename": "php-8.3.38.tar.xz",
+        "name": "PHP 8.3.38 (tar.xz)",
+        "sha256": "c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415",
+        "date": "17 Dec 2026"
+      }
+    ]
+  },
+  "8.2.37": {
+    "announcement": true,
+    "tags": [
+      "security"
+    ],
+    "date": "17 Dec 2026",
+    "source": [
+      {
+        "filename": "php-8.2.37.tar.gz",
+        "name": "PHP 8.2.37 (tar.gz)",
+        "sha256": "39f30a037ac1370d4bc4a656d40f73c4997b83bcabebb458c4f64a23e97f2ee1",
+        "date": "17 Dec 2026"
+      },
+      {
+        "filename": "php-8.2.37.tar.bz2",
+        "name": "PHP 8.2.37 (tar.bz2)",
+        "sha256": "2dd641c14a70a215fd76dcbeb3378deddcb84fcdb89f862e2ddd23a5a5de7186",
+        "date": "17 Dec 2026"
+      },
+      {
+        "filename": "php-8.2.37.tar.xz",
+        "name": "PHP 8.2.37 (tar.xz)",
+        "sha256": "aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263",
+        "date": "17 Dec 2026"
+      }
+    ]
+  },
+  "8.6.0": {
+    "announcement": {
+      "English": "/releases/8_6_0.php"
+    },
     "tags": [],
     "date": "19 Nov 2026",
     "source": [
@@ -22,10 +159,13 @@
         "sha256": "5f84beaa3d763aee1e4feed99bf54ec692c383b322e25626807b589238c3a087",
         "date": "19 Nov 2026"
       }
-    ]
+    ],
+    "museum": false
   },
   "8.5.13": {
-    "announcement": true,
+    "announcement": {
+      "English": "/releases/8_5_13.php"
+    },
     "tags": [
       "security"
     ],
@@ -49,10 +189,13 @@
         "sha256": "607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f",
         "date": "19 Nov 2026"
       }
-    ]
+    ],
+    "museum": false
   },
   "8.4.28": {
-    "announcement": true,
+    "announcement": {
+      "English": "/releases/8_4_28.php"
+    },
     "tags": [
       "security"
     ],
@@ -76,10 +219,13 @@
         "sha256": "0c8ec360e5dd8154f270b2fd50cd44ecc824e6ee39c85f911312b80d4daecd72",
         "date": "19 Nov 2026"
       }
-    ]
+    ],
+    "museum": false
   },
   "8.3.37": {
-    "announcement": true,
+    "announcement": {
+      "English": "/releases/8_3_37.php"
+    },
     "tags": [
       "security"
     ],
@@ -103,10 +249,13 @@
         "sha256": "0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb",
         "date": "19 Nov 2026"
       }
-    ]
+    ],
+    "museum": false
   },
   "8.2.36": {
-    "announcement": true,
+    "announcement": {
+      "English": "/releases/8_2_36.php"
+    },
     "tags": [
       "security"
     ],
@@ -130,7 +279,8 @@
         "sha256": "df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa",
         "date": "19 Nov 2026"
       }
-    ]
+    ],
+    "museum": false
   },
   "8.5.12": {
     "announcement": {
