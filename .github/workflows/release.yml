@@ -71,6 +71,7 @@ jobs:
         with:
           pattern: php-matrix_*_*
           path: out
+          merge-multiple: false
         background: true
 
       - wait: checkout

@@ -1,3 +1,5 @@
 package main
 
-func main() {}
+func main() {
+	println("Find me at internal/dummy.main.go")
+}
