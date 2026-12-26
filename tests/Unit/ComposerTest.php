@@ -38,6 +38,21 @@ describe(Composer::class, function (): void {
 
             Composer::fromFile($this->tempFile);
         })->throws(JsonException::class);
+
+        it('throws on a scalar JSON root', function (string $content) {
+            file_put_contents($this->tempFile, $content);
+
+            Composer::fromFile($this->tempFile);
+        })
+            ->throws(JsonException::class)
+            ->with([
+                'null',
+                'true',
+                'false',
+                '123',
+                '12.3',
+                '"composer"',
+            ]);
     });
 
     describe('::requiredPhpConstraint()', function (): void {
