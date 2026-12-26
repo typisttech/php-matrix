@@ -1,6 +1,7 @@
 package internal
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 )
@@ -23,24 +24,22 @@ func Generate[T txtarWriter](name string, cases ...T) error {
 		return err
 	}
 
+	r, err := os.OpenRoot(dir)
+	if err != nil {
+		return err
+	}
+	defer r.Close()
+
 	for _, w := range cases {
 		n := sanitizeFilename(w.Name()) + ".txtar"
 		os.Stdout.WriteString("  - " + n + "\n")
-
-		r, err := os.OpenRoot(dir)
-		if err != nil {
-			return err
-		}
-		defer r.Close()
 
 		f, err := r.Create(n)
 		if err != nil {
 			return err
 		}
-		defer f.Close()
-
-		err = w.Write(f)
-		if err != nil {
+		writeErr := w.Write(f)
+		if err := errors.Join(writeErr, f.Close()); err != nil {
 			return err
 		}
 	}
