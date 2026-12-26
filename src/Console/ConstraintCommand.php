@@ -8,6 +8,7 @@ use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use TypistTech\PhpMatrix\Exceptions\ExceptionInterface;
 use TypistTech\PhpMatrix\Exceptions\RuntimeException;
@@ -53,7 +54,7 @@ class ConstraintCommand extends Command
                 JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT,
             );
 
-            $io->writeln($result);
+            $io->writeln($result, OutputInterface::OUTPUT_RAW);
 
             return Command::SUCCESS;
         } catch (ExceptionInterface $e) {
