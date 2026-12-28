@@ -15,7 +15,11 @@ $data = Semver::rsort($data);
 $dir = __DIR__.'/../data';
 @mkdir($dir, 0755);
 
+$path = $dir.'/all-versions.json';
 $content = json_encode($data, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-file_put_contents($dir.'/all-versions.json', $content);
+if (@file_put_contents($path, $content) !== strlen($content)) {
+    fwrite(STDERR, "Error: Failed to write complete release data to '{$path}'.".PHP_EOL);
+    exit(1);
+}
 
-echo "Done: '{$dir}/all-versions.json' updated".PHP_EOL;
+echo "Done: '{$path}' updated".PHP_EOL;
