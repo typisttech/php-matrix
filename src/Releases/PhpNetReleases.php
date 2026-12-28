@@ -6,9 +6,12 @@ namespace TypistTech\PhpMatrix\Releases;
 
 use GuzzleHttp\Client as GuzzleHttpClient;
 use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Promise\Utils;
+use GuzzleHttp\RequestOptions;
 use Override;
 use Psr\Http\Message\ResponseInterface;
+use TypistTech\PhpMatrix\Exceptions\RuntimeException;
 
 class PhpNetReleases implements ReleasesInterface
 {
@@ -18,7 +21,10 @@ class PhpNetReleases implements ReleasesInterface
     private const array MAJORS = [5, 7, 8];
 
     public function __construct(
-        private readonly ClientInterface $http = new GuzzleHttpClient(),
+        private readonly ClientInterface $http = new GuzzleHttpClient([
+            RequestOptions::CONNECT_TIMEOUT => 5.0,
+            RequestOptions::TIMEOUT => 15.0,
+        ]),
     ) {}
 
     /**
@@ -28,24 +34,27 @@ class PhpNetReleases implements ReleasesInterface
     public function all(): array
     {
         $promises = [];
-        foreach (self::MAJORS as $major) {
-            $promises[$major] = $this->http->requestAsync('GET', self::ENDPOINT, [
-                'query' => [
-                    'json' => true,
-                    'max' => 1000,
-                    'version' => $major,
-                    'cb' => time(), // Cache busting.
-                ],
-            ]);
-        }
+        try {
+            foreach (self::MAJORS as $major) {
+                $promises[$major] = $this->http->requestAsync('GET', self::ENDPOINT, [
+                    'query' => [
+                        'json' => true,
+                        'max' => 1000,
+                        'version' => $major,
+                        'cb' => time(), // Cache busting.
+                    ],
+                ]);
+            }
 
-        /**
-         * Wait for the requests to complete; throws a ConnectException
-         * if any of the requests fail
-         *
-         * @var ResponseInterface[] $responses
-         */
-        $responses = Utils::unwrap($promises);
+            /** @var ResponseInterface[] $responses */
+            $responses = Utils::unwrap($promises);
+        } catch (GuzzleException $e) {
+            foreach ($promises as $promise) {
+                $promise->cancel();
+            }
+
+            throw new RuntimeException('Failed to fetch PHP releases from php.net. ' . $e->getMessage(), previous: $e);
+        }
 
         $contents = array_map(static fn(ResponseInterface $response) => $response
             ->getBody()
