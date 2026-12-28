@@ -21,7 +21,7 @@ func (f fixture) Write(file *os.File) error {
 	return err
 }
 
-func TestGenerateWithLowFileDescriptorLimit(t *testing.T) {
+func TestGenerate_LowFileDescriptorLimit(t *testing.T) {
 	t.Parallel()
 
 	const childEnv = "PHP_MATRIX_TEST_LOW_NOFILE"
@@ -56,7 +56,7 @@ func TestGenerateWithLowFileDescriptorLimit(t *testing.T) {
 		`ulimit -n 64 && exec "$@"`,
 		"sh",
 		testBinary,
-		"-test.run=^TestGenerateWithLowFileDescriptorLimit$",
+		"-test.run=^TestGenerate_LowFileDescriptorLimit$",
 	)
 	cmd.Dir = dir
 	cmd.Env = append(cmd.Environ(), childEnv+"=1")
