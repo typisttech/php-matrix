@@ -25,8 +25,13 @@ readonly class Composer
             throw new JsonException($message);
         }
 
-        /** @var mixed[] $data */
+        /** @var mixed $data */
         $data = json_decode($content, true, 512, JSON_THROW_ON_ERROR);
+
+        if (!is_array($data)) {
+            $message = sprintf('The JSON root must be an object or array at path "%s".', $path);
+            throw new JsonException($message);
+        }
 
         return new self($data);
     }
