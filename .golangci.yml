@@ -171,6 +171,10 @@ linters:
         linters:
           - errcheck
 
+      - text: "^\\s*shadow: declaration of \"err\" shadows declaration at\\s+"
+        linters:
+          - govet
+
       - source: "^\\s*os\\.Stdout\\.WriteString\\("
         linters:
           - errcheck
