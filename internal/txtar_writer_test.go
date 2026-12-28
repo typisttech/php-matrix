@@ -10,6 +10,11 @@ import (
 	"github.com/typisttech/php-matrix/internal"
 )
 
+const (
+	lowFileDescriptorDirEnv = "PHP_MATRIX_TEST_LOW_NOFILE_DIR"
+	fixtureCount            = 64
+)
+
 type fixture string
 
 func (f fixture) Name() string {
@@ -21,22 +26,36 @@ func (f fixture) Write(file *os.File) error {
 	return err
 }
 
-func TestGenerate_LowFileDescriptorLimit(t *testing.T) {
-	t.Parallel()
+// Run fixture generation in a subprocess so the descriptor limit
+// does not affect other tests running in parallel.
+func TestMain(m *testing.M) {
+	if dir := os.Getenv(lowFileDescriptorDirEnv); dir != "" {
+		if err := os.Chdir(dir); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		// Generate clears testdata, so refuse to use an existing directory.
+		if err := os.Mkdir("testdata", 0o750); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
 
-	const childEnv = "PHP_MATRIX_TEST_LOW_NOFILE"
-	const count = 64
-
-	if os.Getenv(childEnv) == "1" {
-		cases := make([]fixture, count)
+		cases := make([]fixture, fixtureCount)
 		for i := range cases {
 			cases[i] = fixture(fmt.Sprintf("case-%d", i))
 		}
 		if err := internal.Generate("descriptor limit", cases...); err != nil {
-			t.Fatal(err)
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
 		}
 		return
 	}
+
+	os.Exit(m.Run())
+}
+
+func TestGenerate_LowFileDescriptorLimit(t *testing.T) {
+	t.Parallel()
 
 	shell, err := exec.LookPath("sh")
 	if err != nil {
@@ -56,10 +75,8 @@ func TestGenerate_LowFileDescriptorLimit(t *testing.T) {
 		`ulimit -n 64 && exec "$@"`,
 		"sh",
 		testBinary,
-		"-test.run=^TestGenerate_LowFileDescriptorLimit$",
 	)
-	cmd.Dir = dir
-	cmd.Env = append(cmd.Environ(), childEnv+"=1")
+	cmd.Env = append(cmd.Environ(), lowFileDescriptorDirEnv+"="+dir)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		t.Fatalf("generate fixtures: %v\n%s", err, output)
@@ -69,7 +86,7 @@ func TestGenerate_LowFileDescriptorLimit(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != count {
-		t.Errorf("generated %d fixtures, want %d", len(files), count)
+	if len(files) != fixtureCount {
+		t.Errorf("generated %d fixtures, want %d", len(files), fixtureCount)
 	}
 }
