@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"text/template"
 
@@ -81,9 +82,9 @@ func main() {
 			})
 		}
 
-		err := internal.Generate("constraint/fail", cases...)
-		if err != nil {
-			panic(err)
+		if err := internal.Generate("constraint/fail", cases...); err != nil {
+			fmt.Fprintf(os.Stderr, "generate constraint/fail fixtures: %v\n", err)
+			os.Exit(1)
 		}
 	}
 }

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"text/template"
 
@@ -93,9 +94,9 @@ func main() {
 			})
 		}
 
-		err := internal.Generate("composer/fail", cases...)
-		if err != nil {
-			panic(err)
+		if err := internal.Generate("composer/fail", cases...); err != nil {
+			fmt.Fprintf(os.Stderr, "generate composer/fail fixtures: %v\n", err)
+			os.Exit(1)
 		}
 	}
 }
