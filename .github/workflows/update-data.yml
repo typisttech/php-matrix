@@ -48,5 +48,5 @@ jobs:
           title: ":robot: `./bin/generate-data && ./bin/generate-test-data`"
           labels: update-data
           add-paths: |
-            /tests/data/versions/*
-            /data/*
+            tests/data/versions/*
+            data/*
