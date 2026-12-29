@@ -250,6 +250,10 @@ Available sources:
 - `php.net`: Fetch releases information from [php.net](https://www.php.net/releases/index.php)
 - `offline`: Use [hardcoded releases](./data/all-versions.json) information
 
+`PhpNetReleases` uses a Guzzle client with a 5-second connection timeout and a 15-second total timeout by default.
+The connection timeout applies when Guzzle uses cURL.
+PHP callers can pass a custom Guzzle client to the constructor. Requests use that client's settings.
+
 > [!TIP]
 > **Hire Tang Rufus!**
 >
