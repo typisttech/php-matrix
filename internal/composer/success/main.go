@@ -99,8 +99,8 @@ func main() {
 		}
 	}
 
-	err := internal.Generate("composer/success", cases...)
-	if err != nil {
-		panic(err)
+	if err := internal.Generate("composer/success", cases...); err != nil {
+		fmt.Fprintf(os.Stderr, "generate composer/success fixtures: %v\n", err)
+		os.Exit(1)
 	}
 }
