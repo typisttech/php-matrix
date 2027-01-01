@@ -301,7 +301,7 @@ confidence.
 
 Download the latest `.deb` or `.apk` file from [GitHub Releases](https://github.com/typisttech/php-matrix/releases/latest), or via [`gh`](https://cli.github.com/).
 
-Then, install it via `dpkg -install` or `apk add`.
+Then, install it via `dpkg --install` or `apk add`.
 
 ### Pre-built Binaries
 
